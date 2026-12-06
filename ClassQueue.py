@@ -24,8 +24,6 @@ class Queue:
         return len(self.queue) == 0
 
     def is_full(self):
-        if self.queue.maxlen is None:
-            return False
         return len(self.queue) == self.queue.maxlen
 
     def enqueue(self, data):
