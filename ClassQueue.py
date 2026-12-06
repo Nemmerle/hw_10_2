@@ -1,20 +1,14 @@
+from collections import deque
+
+
 class Queue:
-    def __init__(self, queue: list = None, limit=0):
+    def __init__(self, queue: list = None, max_length=None):
         if not queue:
-            self.__queue = []
+            self.__queue = deque(maxlen=max_length)
         else:
             for el in queue:
                 self.validate_string(el)
-            self.__queue = queue
-        self.__limit = self.validate_non_negative_int(limit)
-
-    @staticmethod
-    def validate_non_negative_int(value):
-        if not isinstance(value, int) or isinstance(value, bool):
-            raise TypeError('Значение может быть только целым числом')
-        if value < 0:
-            raise ValueError('Значение может быть только не отрицательным числом')
-        return value
+            self.__queue = deque(queue, max_length)
 
     @staticmethod
     def validate_string(value):
@@ -26,19 +20,15 @@ class Queue:
     def queue(self):
         return self.__queue
 
-    @property
-    def limit(self):
-        return self.__limit
-
     def is_empty(self):
         if not len(self.queue):
             return True
         return False
 
     def is_full(self):
-        if self.limit != 0:
-            return len(self.queue) == self.limit
-        return False
+        if self.queue.maxlen is None:
+            return False
+        return len(self.queue) == self.queue.maxlen
 
     def enqueue(self, data):
         if not self.is_full():
@@ -47,7 +37,7 @@ class Queue:
     def dequeue(self):
         if self.is_empty():
             return None
-        return self.queue.pop(0)
+        return self.queue.popleft()
 
     def show(self):
         if not self.is_empty():

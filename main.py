@@ -41,7 +41,7 @@ def main_queue(queue, choice):
 
 
 if __name__ == '__main__':
-    q1 = Queue(limit=2)
+    q1 = Queue(max_length=2)
     while True:
         user_choice = input(
             'Выберите действие:'
