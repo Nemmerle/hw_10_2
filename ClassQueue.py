@@ -31,8 +31,9 @@ class Queue:
         return len(self.queue) == self.queue.maxlen
 
     def enqueue(self, data):
-        if not self.is_full():
-            self.queue.append(self.validate_string(data))
+        if self.is_full():
+            raise QueueFullError('Очередь заполнена, добавление невозможно')
+        self.queue.append(self.validate_string(data))
 
     def dequeue(self):
         if self.is_empty():

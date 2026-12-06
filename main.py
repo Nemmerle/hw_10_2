@@ -15,16 +15,13 @@ def main_queue(queue, choice):
         else:
             print('Место еще есть')
     elif choice == '3':
-        if not queue.is_full():
-            value = input('Введите значение: ')
-            try:
-                queue.enqueue(value)
-            except TypeError as err:
-                print(err)
-            else:
-                print(f'{value} успешно добавлено')
+        value = input('Введите значение: ')
+        try:
+            queue.enqueue(value)
+        except TypeError as err:
+            print(err)
         else:
-            print('Очередь заполнена, добавление невозможно')
+            print(f'{value} успешно добавлено')
     elif choice == '4':
         if not queue.is_empty():
             value = queue.dequeue()
