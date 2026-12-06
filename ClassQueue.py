@@ -1,6 +1,10 @@
 from collections import deque
 
 
+class QueueFullError(Exception):
+    pass
+
+
 class Queue:
     def __init__(self, queue: list = None, max_length=None):
         if not queue:
