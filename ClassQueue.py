@@ -21,9 +21,7 @@ class Queue:
         return self.__queue
 
     def is_empty(self):
-        if not len(self.queue):
-            return True
-        return False
+        return len(self.queue) == 0
 
     def is_full(self):
         if self.queue.maxlen is None:
