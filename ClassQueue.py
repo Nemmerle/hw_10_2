@@ -11,14 +11,14 @@ class Queue:
             self.__queue = deque(maxlen=max_length)
         else:
             for el in queue:
-                self.validate_string(el)
+                self.validate_element(el)
             self.__queue = deque(queue, max_length)
 
     @staticmethod
-    def validate_string(value):
-        if not isinstance(value, str):
+    def validate_element(el):
+        if not isinstance(el, str):
             raise TypeError('Значение может быть только символом')
-        return value
+        return el
 
     @property
     def queue(self):
@@ -33,7 +33,7 @@ class Queue:
     def enqueue(self, data):
         if self.is_full():
             raise QueueFullError('Очередь заполнена, добавление невозможно')
-        self.queue.append(self.validate_string(data))
+        self.queue.append(self.validate_element(data))
 
     def dequeue(self):
         if self.is_empty():
