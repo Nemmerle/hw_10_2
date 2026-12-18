@@ -57,8 +57,8 @@ class QueueWithPriority(Queue):
         priority = el[0]
         if not isinstance(priority, int) or isinstance(priority, bool):
             raise TypeError('Приоритет может быть только целым числом')
-        if priority < 0:
-            raise ValueError('Приоритет не может быть меньше 0')
+        if 0 <= priority <= 10:
+            raise ValueError('Приоритет может быть только в границах от 0 до 10')
 
         value = el[1]
         if not isinstance(value, str):
