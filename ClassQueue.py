@@ -97,10 +97,8 @@ class QueueWithPriority(Queue):
         return el_idx
 
     def pull_highest_priority(self):
-        """
-        Удаление элемента с самым высоким приоритетом из очереди
-        """
-        # TODO
+        idx = self.get_highest_element_index()
+        del self.queue[idx]
 
     def peek(self):
         """
