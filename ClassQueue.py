@@ -104,11 +104,10 @@ class QueueWithPriority(Queue):
         idx = self.get_highest_element_index()
         return self.queue[idx]
 
-    # def show(self):
-    #     """
-    #     отображение всех элементов очереди на экран. При показе элемента также необходимо отображать приоритет.
-    #     """
-    #     # TODO
+    def show(self):
+        if not self.is_empty():
+            for priority, value in self.queue:
+                print(f'{priority} - {value}')
 
 
 if __name__ == "__main__":
