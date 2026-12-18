@@ -101,10 +101,8 @@ class QueueWithPriority(Queue):
         del self.queue[idx]
 
     def peek(self):
-        """
-        возврат самого большого по приоритету элемента. Обращаем ваше внимание, что элемент не удаляется из очереди
-        """
-        # TODO
+        idx = self.get_highest_element_index()
+        return self.queue[idx]
 
     # def show(self):
     #     """
