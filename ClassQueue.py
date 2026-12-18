@@ -1,7 +1,15 @@
 from collections import deque
 
 
-class QueueFullError(Exception):
+class QueueError(Exception):
+    pass
+
+
+class QueueEmptyError(QueueError):
+    pass
+
+
+class QueueFullError(QueueError):
     pass
 
 
