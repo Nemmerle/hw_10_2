@@ -80,6 +80,22 @@ class QueueWithPriority(Queue):
         el = [priority, data]
         super().enqueue(el)
 
+    def get_highest_element_index(self):
+        if self.is_empty():
+            raise QueueEmptyError('Очередь пуста')
+        max_priority = 0
+        el_idx = 0
+
+        for idx, el in enumerate(self.queue):
+            priority = el[0]
+            if priority == 10:
+                return idx
+            elif priority > max_priority:
+                max_priority = priority
+                el_idx = idx
+
+        return el_idx
+
     def pull_highest_priority(self):
         """
         Удаление элемента с самым высоким приоритетом из очереди
