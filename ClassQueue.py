@@ -45,3 +45,49 @@ class Queue:
             print(self.queue)
 
 
+class QueueWithPriority(Queue):
+
+    @staticmethod
+    def validate_element(el):
+        if not isinstance(el, list):
+            raise TypeError('Элемент может быть только списком')
+        if len(el) != 2:
+            raise ValueError('Элемент должен содержать только приоритет и значение')
+
+        priority = el[0]
+        if not isinstance(priority, int) or isinstance(priority, bool):
+            raise TypeError('Приоритет может быть только целым числом')
+        if priority < 0:
+            raise ValueError('Приоритет не может быть меньше 0')
+
+        value = el[1]
+        if not isinstance(value, str):
+            raise TypeError('Значение может быть только символом')
+        if not value.strip():
+            raise ValueError('Пустое значение')
+
+        return el
+
+    def insert_with_priority(self):
+        """
+        добавление элемента c приоритетом в очередь.
+        """
+        # TODO
+
+    def pull_highest_priority(self):
+        """
+        Удаление элемента с самым высоким приоритетом из очереди
+        """
+        # TODO
+
+    def peek(self):
+        """
+        возврат самого большого по приоритету элемента. Обращаем ваше внимание, что элемент не удаляется из очереди
+        """
+        # TODO
+
+    def show(self):
+        """
+        отображение всех элементов очереди на экран. При показе элемента также необходимо отображать приоритет.
+        """
+        # TODO
