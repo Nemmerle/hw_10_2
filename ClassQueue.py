@@ -68,11 +68,9 @@ class QueueWithPriority(Queue):
 
         return el
 
-    def insert_with_priority(self):
-        """
-        добавление элемента c приоритетом в очередь.
-        """
-        # TODO
+    def insert_with_priority(self, priority, data):
+        el = [priority, data]
+        super().enqueue(el)
 
     def pull_highest_priority(self):
         """
@@ -86,8 +84,19 @@ class QueueWithPriority(Queue):
         """
         # TODO
 
-    def show(self):
-        """
-        отображение всех элементов очереди на экран. При показе элемента также необходимо отображать приоритет.
-        """
-        # TODO
+    # def show(self):
+    #     """
+    #     отображение всех элементов очереди на экран. При показе элемента также необходимо отображать приоритет.
+    #     """
+    #     # TODO
+
+
+if __name__ == "__main__":
+    print('test')
+    qp1 = QueueWithPriority()
+
+    elements = [[9, 'try'], [10, 'light'], [2, 'w'], [3, 't'], [4, 'str'], [1, 'l']]
+    for e in elements:
+        qp1.insert_with_priority(e[0], e[1])
+
+    qp1.show()
