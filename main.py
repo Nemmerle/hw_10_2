@@ -105,7 +105,7 @@ def main_queue_with_priority(queue, choice):
 
 
 if __name__ == '__main__':
-    qp1 = QueueWithPriority
+    qp1 = QueueWithPriority()
     while True:
         user_choice_2 = input(
             'Выберите действие:'
