@@ -114,20 +114,3 @@ class QueueWithPriority(Queue):
         else:
             for priority, value in self.queue:
                 print(f'{priority} - {value}')
-
-
-if __name__ == "__main__":
-    print('test')
-    qp1 = QueueWithPriority()
-    qp2 = QueueWithPriority()
-
-    elements = [[9, 'try'], [10, 'light'], [2, 'w'], [3, 't'], [4, 'str'], [10, 'darkness'], [10, 'area'], [1, 'l']]
-    for e in elements:
-        qp1.insert_with_priority(e[0], e[1])
-
-    print(qp1.queue)
-    print(qp1.peek())
-    print()
-    qp1.show()
-    qp2.show()
-
