@@ -17,3 +17,14 @@ class UsersList:
             raise ValueError('Пустое значение')
         return value
 
+    def find_user(self, login):
+        login = self.validate_str(login)
+        if not self.top:
+            return None
+        current = self.top
+        while current:
+            if current.login == login:
+                return current
+            current = current.next_user
+
+        return None
