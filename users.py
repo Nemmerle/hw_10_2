@@ -1,3 +1,11 @@
+class UserError(Exception):
+    pass
+
+
+class UserExistError(UserError):
+    pass
+
+
 class UserNode:
     def __init__(self, login, password, next_user=None):
         self.login = login
@@ -33,7 +41,7 @@ class UsersList:
         login = self.validate_str(login)
         password = self.validate_str(password)
         if self.find_user(login):
-            raise ValueError('Пользователь уже существует')
+            raise UserExistError('Пользователь уже существует')
 
         new_user = UserNode(login, password)
         if not self.top:
