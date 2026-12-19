@@ -59,8 +59,8 @@ class QueueWithPriority(Queue):
 
     @staticmethod
     def validate_element(el):
-        if not isinstance(el, list):
-            raise TypeError('Элемент может быть только списком')
+        if not isinstance(el, (list, tuple)):
+            raise TypeError('Элемент может быть только списком или кортежем')
         if len(el) != 2:
             raise ValueError('Элемент должен содержать только приоритет и значение')
 
