@@ -93,3 +93,23 @@ class UsersList:
             raise IncorrectPasswordError('Неверный текущий пароль')
 
         user.password = new_password
+
+    def remove_user(self, login):
+        login = self.validate_login(login)
+
+        current = self.top
+        if not current:
+            raise UserNotFoundError('Список пользователей пуст')
+
+        if current.login == login:
+            self.top = current.next_user
+            return current
+
+        while current.next_user:
+            _next = current.next_user
+            if _next.login == login:
+                current.next_user = _next.next_user
+                return _next
+            current = _next
+
+        raise UserNotFoundError(f'Пользователь {login} не найден')
