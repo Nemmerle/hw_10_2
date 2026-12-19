@@ -14,7 +14,8 @@ class QueueFullError(QueueError):
 
 
 class Queue:
-    def __init__(self, queue: list | tuple = None, max_length: int = None):
+
+    def __init__(self, queue: list | tuple | None = None, max_length: int | None = None):
         if not queue:
             self.__queue = deque(maxlen=max_length)
         else:
