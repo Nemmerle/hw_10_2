@@ -31,7 +31,7 @@ class UsersList:
             raise TypeError('Не является строкой')
         if not value.strip():
             raise ValueError('Пустое значение')
-        return value
+        return value.strip()
 
     @classmethod
     def validate_login(cls, login):
