@@ -6,6 +6,10 @@ class UserExistError(UserError):
     pass
 
 
+class UserNotFoundError(UserError):
+    pass
+
+
 class UserNode:
     def __init__(self, login, password, next_user=None):
         self.login = login
@@ -45,7 +49,7 @@ class UsersList:
         login = self.validate_login(login)
         password = self.validate_str(password)
         if self.find_user(login):
-            raise UserExistError('Пользователь уже существует')
+            raise UserExistError(f'Пользователь {login} уже существует')
 
         new_user = UserNode(login, password)
         if not self.top:
@@ -53,3 +57,19 @@ class UsersList:
         else:
             new_user.next_user = self.top
             self.top = new_user
+
+    def change_login(self, current_login, new_login):
+        current_login = self.validate_login(current_login)
+        new_login = self.validate_login(new_login)
+
+        if current_login == new_login:
+            raise ValueError('Новый логин совпадает со старым')
+
+        user = self.find_user(current_login)
+        if not user:
+            raise UserNotFoundError(f'Пользователь {current_login} не найден')
+
+        if self.find_user(new_login):
+            raise UserExistError(f'Пользователь {new_login} уже существует')
+
+        user.login = new_login
