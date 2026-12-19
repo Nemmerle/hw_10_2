@@ -49,7 +49,9 @@ class Queue:
         return self.queue.popleft()
 
     def show(self):
-        if not self.is_empty():
+        if self.is_empty():
+            print('Очередь пуста')
+        else:
             print(self.queue)
 
 
@@ -105,7 +107,9 @@ class QueueWithPriority(Queue):
         return self.queue[idx]
 
     def show(self):
-        if not self.is_empty():
+        if self.is_empty():
+            print('Очередь пуста')
+        else:
             for priority, value in self.queue:
                 print(f'{priority} - {value}')
 
@@ -113,9 +117,15 @@ class QueueWithPriority(Queue):
 if __name__ == "__main__":
     print('test')
     qp1 = QueueWithPriority()
+    qp2 = QueueWithPriority()
 
-    elements = [[9, 'try'], [10, 'light'], [2, 'w'], [3, 't'], [4, 'str'], [1, 'l']]
+    elements = [[9, 'try'], [10, 'light'], [2, 'w'], [3, 't'], [4, 'str'], [10, 'darkness'], [10, 'area'], [1, 'l']]
     for e in elements:
         qp1.insert_with_priority(e[0], e[1])
 
+    print(qp1.queue)
+    print(qp1.peek())
+    print()
     qp1.show()
+    qp2.show()
+
