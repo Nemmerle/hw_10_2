@@ -26,6 +26,8 @@ class Queue:
     def validate_element(el):
         if not isinstance(el, str):
             raise TypeError('Значение может быть только символом')
+        if not el.strip():
+            raise ValueError('Пустое значение')
         return el
 
     @property
