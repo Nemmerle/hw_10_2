@@ -8,3 +8,12 @@ class UserNode:
 class UsersList:
     def __init__(self):
         self.top = None
+
+    @staticmethod
+    def validate_str(value):
+        if not isinstance(value, str):
+            raise TypeError('Не является строкой')
+        if not value.strip():
+            raise ValueError('Пустое значение')
+        return value
+
