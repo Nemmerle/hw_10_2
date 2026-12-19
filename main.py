@@ -31,10 +31,7 @@ def main_queue(queue, choice):
         else:
             print('Удаление невозможно, очередь пуста')
     elif choice == '5':
-        if not queue.is_empty():
-            queue.show()
-        else:
-            print('Очередь пуста')
+        queue.show()
     else:
         print('Неизвестная команда')
 
