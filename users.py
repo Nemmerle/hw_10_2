@@ -10,6 +10,10 @@ class UserNotFoundError(UserError):
     pass
 
 
+class IncorrectPasswordError(UserError):
+    pass
+
+
 class UserNode:
     def __init__(self, login, password, next_user=None):
         self.login = login
