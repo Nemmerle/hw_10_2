@@ -28,3 +28,16 @@ class UsersList:
             current = current.next_user
 
         return None
+
+    def add_user(self, login, password):
+        login = self.validate_str(login)
+        password = self.validate_str(password)
+        if self.find_user(login):
+            raise ValueError('Пользователь уже существует')
+
+        new_user = UserNode(login, password)
+        if not self.top:
+            self.top = new_user
+        else:
+            new_user.next_user = self.top
+            self.top = new_user
