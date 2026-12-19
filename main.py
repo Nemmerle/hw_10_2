@@ -18,8 +18,10 @@ def main_queue(queue, choice):
         value = input('Введите значение: ')
         try:
             queue.enqueue(value)
-        except TypeError as err:
+        except ValueError as err:
             print(err)
+        except QueueError as err:
+            print(f'{type(err).__name__} - {err}')
         else:
             print(f'{value} успешно добавлено')
     elif choice == '4':
