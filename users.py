@@ -25,8 +25,12 @@ class UsersList:
             raise ValueError('Пустое значение')
         return value
 
+    @classmethod
+    def validate_login(cls, login):
+        return cls.validate_str(login).lower()
+
     def find_user(self, login):
-        login = self.validate_str(login)
+        login = self.validate_login(login)
         if not self.top:
             return None
         current = self.top
@@ -38,7 +42,7 @@ class UsersList:
         return None
 
     def add_user(self, login, password):
-        login = self.validate_str(login)
+        login = self.validate_login(login)
         password = self.validate_str(password)
         if self.find_user(login):
             raise UserExistError('Пользователь уже существует')
