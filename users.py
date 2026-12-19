@@ -56,11 +56,8 @@ class UsersList:
             raise UserExistError(f'Пользователь {login} уже существует')
 
         new_user = UserNode(login, password)
-        if not self.top:
-            self.top = new_user
-        else:
-            new_user.next_user = self.top
-            self.top = new_user
+        new_user.next_user = self.top
+        self.top = new_user
 
     def change_login(self, current_login, new_login):
         current_login = self.validate_login(current_login)
