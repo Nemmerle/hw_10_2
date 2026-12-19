@@ -77,3 +77,19 @@ class UsersList:
             raise UserExistError(f'Пользователь {new_login} уже существует')
 
         user.login = new_login
+
+    def change_password(self, login, current_password, new_password):
+        login = self.validate_login(login)
+        current_password = self.validate_str(current_password)
+        new_password = self.validate_str(new_password)
+
+        if current_password == new_password:
+            raise ValueError('Новый пароль совпадает с текущим')
+
+        user = self.find_user(login)
+        if not user:
+            raise UserNotFoundError(f'Пользователь {login} не найден')
+        if user.password != current_password:
+            raise IncorrectPasswordError('Неверный текущий пароль')
+
+        user.password = new_password
