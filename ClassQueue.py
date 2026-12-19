@@ -14,7 +14,7 @@ class QueueFullError(QueueError):
 
 
 class Queue:
-    def __init__(self, queue: list = None, max_length=None):
+    def __init__(self, queue: list | tuple = None, max_length: int = None):
         if not queue:
             self.__queue = deque(maxlen=max_length)
         else:
@@ -23,7 +23,7 @@ class Queue:
             self.__queue = deque(queue, max_length)
 
     @staticmethod
-    def validate_element(el):
+    def validate_element(el: str):
         if not isinstance(el, str):
             raise TypeError('Значение может быть только символом')
         if not el.strip():
@@ -60,7 +60,7 @@ class Queue:
 class QueueWithPriority(Queue):
 
     @staticmethod
-    def validate_element(el):
+    def validate_element(el: list | tuple):
         if not isinstance(el, (list, tuple)):
             raise TypeError('Элемент может быть только списком или кортежем')
         if len(el) != 2:
@@ -80,7 +80,7 @@ class QueueWithPriority(Queue):
 
         return el
 
-    def insert_with_priority(self, priority, data):
+    def insert_with_priority(self, priority: int, data: str):
         el = [priority, data]
         super().enqueue(el)
 
