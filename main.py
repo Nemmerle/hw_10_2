@@ -54,7 +54,7 @@ if __name__ == '__main__':
         try:
             queue_management(q1, user_choice)
         except ValueError as err:
-            print(err)
+            print(f'Ошибка: {err}')
         except QueueError as err:
             print(f'{type(err).__name__}: {err}')
 
@@ -75,17 +75,16 @@ def queue_with_priority_management(queue, choice):
             print('Место еще есть')
     elif choice == '3':
         value = input('Введите значение: ')
-        priority = int(input('Введите приоритет в от 0 до 10, где 10 - наивысший приоритет: '))
+        priority = int(input('Введите приоритет от 0 до 10, где 10 - наивысший приоритет: '))
         queue.insert_with_priority(priority, value)
 
-        print(f'{value}, с приоритетом {priority} успешно добавлено')
+        print(f'Элемент: {value}, приоритет {priority} - успешно добавлен')
     elif choice == '4':
         priority, value = queue.pull_highest_priority()
-
-        print(f'{value}, с приоритетом {priority} успешно удалено')
+        print(f'Элемент: {value}, приоритет {priority} - успешно удален')
     elif choice == '5':
-        el = queue.peek()
-        print(f'Элемент с наивысшим приоритет в очереди: {el[0]} - {el[1]}')
+        priority, value = queue.peek()
+        print(f'Элемент: {value}, приоритет: {priority} - элемент с наивысшим приоритетом')
     elif choice == '6':
         queue.show()
     else:
@@ -114,7 +113,7 @@ if __name__ == '__main__':
         try:
             queue_with_priority_management(qp1, user_choice_2)
         except ValueError as err:
-            print(err)
+            print(f'Ошибка: {err}')
         except QueueError as err:
             print(f'{type(err).__name__}: {err}')
 
@@ -183,6 +182,6 @@ if __name__ == '__main__':
         try:
             user_management(ul1, user_choice_3)
         except ValueError as err:
-            print(err)
+            print(f'Ошибка: {err}')
         except UserError as err:
             print(f'{type(err).__name__}: {err}')
