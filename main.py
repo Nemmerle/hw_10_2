@@ -6,7 +6,7 @@ from users import UsersList, UserError
 print('\n#1\n')
 
 
-def main_queue(queue, choice):
+def queue_management(queue, choice):
     if choice == '1':
         if queue.is_empty():
             print('Очередь пуста')
@@ -49,22 +49,21 @@ if __name__ == '__main__':
             '\n\t3 - Добавление элемента в очередь'
             '\n\t4 - Удаление элемента из очереди'
             '\n\t5 - Отображение всех элементов'
-            '\n\texit - Остановка программы\n: '
+            '\n\tq - Остановка программы\n: '
         ).strip().lower()
 
-        if user_choice == 'exit':
+        if user_choice == 'q':
             print('Программа завершена')
             break
-        elif user_choice in ['1', '2', '3', '4', '5']:
-            main_queue(q1, user_choice)
-        else:
-            print('Неизвестная команда')
+
+        queue_management(q1, user_choice)
+
 
 # 2
 print('\n#2\n')
 
 
-def main_queue_with_priority(queue, choice):
+def queue_with_priority_management(queue, choice):
     if choice == '1':
         if queue.is_empty():
             print('Очередь пуста')
@@ -117,16 +116,15 @@ if __name__ == '__main__':
             '\n\t4 - Удаление элемента с самым высоким приоритетом из очереди'
             '\n\t5 - Отображение элемента с самым высоким приоритетом'
             '\n\t6 - Отображение всех элементов'
-            '\n\texit - Остановка программы\n: '
+            '\n\tq - Остановка программы\n: '
         ).strip().lower()
 
-        if user_choice_2 == 'exit':
+        if user_choice_2 == 'q':
             print('Программа завершена')
             break
-        elif user_choice_2 in ['1', '2', '3', '4', '5', '6']:
-            main_queue_with_priority(qp1, user_choice_2)
-        else:
-            print('Неизвестная команда')
+
+        queue_with_priority_management(qp1, user_choice_2)
+
 
 
 # 3
@@ -174,14 +172,6 @@ def user_management(users, choice):
 
 if __name__ == '__main__':
     ul1 = UsersList()
-    all_users = (
-        ('alice', 'qwerty'),
-        ('Clair', '12345'),
-        ('frodo', 'sting')
-    )
-
-    for _ in all_users:
-        ul1.add_user(*_)
 
     while True:
         user_choice_3 = input(
