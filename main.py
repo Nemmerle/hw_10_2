@@ -75,30 +75,17 @@ def queue_with_priority_management(queue, choice):
         else:
             print('Место еще есть')
     elif choice == '3':
-        try:
-            value = input('Введите значение: ')
-            priority = int(input('Введите приоритет в от 0 до 10, где 10 - наивысший приоритет: '))
-            queue.insert_with_priority(priority, value)
-        except ValueError as err:
-            print(err)
-        except QueueError as err:
-            print(f'{type(err).__name__} - {err}')
-        else:
-            print(f'{value}, с приоритетом {priority} успешно добавлено')
+        value = input('Введите значение: ')
+        priority = int(input('Введите приоритет в от 0 до 10, где 10 - наивысший приоритет: '))
+        queue.insert_with_priority(priority, value)
+
+        print(f'{value}, с приоритетом {priority} успешно добавлено')
     elif choice == '4':
-        try:
-            queue.pull_highest_priority()
-        except QueueError as err:
-            print(f'{type(err).__name__} - {err}')
-        else:
-            print('Удаление успешно завершено')
+        queue.pull_highest_priority()
+        print('Удаление успешно завершено')
     elif choice == '5':
-        try:
-            el = queue.peek()
-        except QueueError as err:
-            print(f'{type(err).__name__} - {err}')
-        else:
-            print(f'Элемент с наивысшим приоритет в очереди: {el[0]} - {el[1]}')
+        el = queue.peek()
+        print(f'Элемент с наивысшим приоритет в очереди: {el[0]} - {el[1]}')
     elif choice == '6':
         queue.show()
     else:
@@ -123,8 +110,12 @@ if __name__ == '__main__':
             print('Программа завершена')
             break
 
-        queue_with_priority_management(qp1, user_choice_2)
-
+        try:
+            queue_with_priority_management(qp1, user_choice_2)
+        except ValueError as err:
+            print(err)
+        except QueueError as err:
+            print(f'{type(err).__name__} - {err}')
 
 
 # 3
