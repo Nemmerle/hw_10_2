@@ -59,6 +59,8 @@ class UsersList:
         new_user.next_user = self.top
         self.top = new_user
 
+        return new_user
+
     def change_login(self, current_login, new_login):
         current_login = self.validate_login(current_login)
         new_login = self.validate_login(new_login)
