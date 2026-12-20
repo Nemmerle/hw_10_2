@@ -36,6 +36,7 @@ def queue_management(queue, choice):
 
 if __name__ == '__main__':
     q1 = Queue(max_length=2)
+
     while True:
         user_choice = input(
             'Выберите действие:'
@@ -55,7 +56,7 @@ if __name__ == '__main__':
         except ValueError as err:
             print(err)
         except QueueError as err:
-            print(f'{type(err).__name__} - {err}')
+            print(f'{type(err).__name__}: {err}')
 
 # 2
 print('\n#2\n')
@@ -92,6 +93,7 @@ def queue_with_priority_management(queue, choice):
 
 if __name__ == '__main__':
     qp1 = QueueWithPriority()
+
     while True:
         user_choice_2 = input(
             'Выберите действие:'
@@ -113,7 +115,7 @@ if __name__ == '__main__':
         except ValueError as err:
             print(err)
         except QueueError as err:
-            print(f'{type(err).__name__} - {err}')
+            print(f'{type(err).__name__}: {err}')
 
 
 # 3
