@@ -80,8 +80,9 @@ def queue_with_priority_management(queue, choice):
 
         print(f'{value}, с приоритетом {priority} успешно добавлено')
     elif choice == '4':
-        queue.pull_highest_priority()
-        print('Удаление успешно завершено')
+        priority, value = queue.pull_highest_priority()
+
+        print(f'{value}, с приоритетом {priority} успешно удалено')
     elif choice == '5':
         el = queue.peek()
         print(f'Элемент с наивысшим приоритет в очереди: {el[0]} - {el[1]}')

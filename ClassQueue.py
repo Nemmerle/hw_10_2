@@ -103,7 +103,9 @@ class QueueWithPriority(Queue):
 
     def pull_highest_priority(self):
         idx = self.get_highest_element_index()
+        element = self.queue[idx]
         del self.queue[idx]
+        return element
 
     def peek(self):
         idx = self.get_highest_element_index()
