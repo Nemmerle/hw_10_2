@@ -19,14 +19,9 @@ def queue_management(queue, choice):
             print('Место еще есть')
     elif choice == '3':
         value = input('Введите значение: ')
-        try:
-            queue.enqueue(value)
-        except ValueError as err:
-            print(err)
-        except QueueError as err:
-            print(f'{type(err).__name__} - {err}')
-        else:
-            print(f'{value} успешно добавлено')
+        queue.enqueue(value)
+
+        print(f'{value} успешно добавлено')
     elif choice == '4':
         if not queue.is_empty():
             value = queue.dequeue()
@@ -55,9 +50,12 @@ if __name__ == '__main__':
         if user_choice == 'q':
             print('Программа завершена')
             break
-
-        queue_management(q1, user_choice)
-
+        try:
+            queue_management(q1, user_choice)
+        except ValueError as err:
+            print(err)
+        except QueueError as err:
+            print(f'{type(err).__name__} - {err}')
 
 # 2
 print('\n#2\n')
